@@ -8,6 +8,7 @@ from rest_framework.permissions import (
     IsAdminUser,
     AllowAny
 )
+from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.views import APIView
 from api.filters import ProductFilter,InStockFilterBackend
 from rest_framework import filters
@@ -20,6 +21,7 @@ from .serializers import RegisterSerializer, UserSerializer
 class ProductListCreateAPIView(generics.ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+    parser_classes = [MultiPartParser, FormParser]
     filterset_class = ProductFilter
     filter_backends = [
         DjangoFilterBackend,
@@ -45,6 +47,7 @@ class ProductListCreateAPIView(generics.ListCreateAPIView):
 class ProductDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+    parser_classes = [MultiPartParser, FormParser]
     lookup_url_kwarg = 'product_id'
 
     def get_permissions(self):

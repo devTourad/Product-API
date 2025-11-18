@@ -10,6 +10,7 @@ class ProductSerializer(serializers.ModelSerializer):
             'name',
             'price',
             'stock',
+            'image',
         )
 
     def validate_price(self, value):
